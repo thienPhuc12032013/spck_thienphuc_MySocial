@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial - Giao diện</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../account/account.css">
+<link rel="stylesheet" href="theme.css">
+<script src="../apply-theme.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="../main/main.html">MySocial</a>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <div class="nav-avatar" id="navAvatar" onclick="toggleMenu()"></div>
+      <div class="nav-dropdown" id="dropdownMenu">
+        <div class="dropdown-item" onclick="location.href='../setting/setting.html'"><i class="fa-solid fa-gear"></i> Cài đặt</div>
+        <div class="dropdown-item danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="back-nav" onclick="location.href='../setting/setting.html'">
+  <i class="fa-solid fa-arrow-left"></i> Quay lại Cài đặt
+</div>
+
+<div class="subpage-content">
+  <h2 class="subpage-title"><i class="fa-solid fa-palette"></i> Tuỳ chỉnh giao diện</h2>
+
+  <!-- THEME MODE -->
+  <div class="menu-group" style="margin-bottom:16px;">
+    <div class="menu-item" id="darkBtn" onclick="setTheme('dark')">
+      <div class="menu-item-left">
+        <div class="menu-icon" style="background:#1a1a2e;"><i class="fa-solid fa-moon" style="color:#a78bfa;"></i></div>
+        <div>
+          <div class="menu-item-title">Dark Mode</div>
+          <div class="menu-item-sub">Giao diện tối, dễ nhìn ban đêm</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-circle-check" id="darkCheck" style="color:#ff2d55;font-size:18px;display:none;"></i>
+    </div>
+
+    <div class="menu-item" id="lightBtn" onclick="setTheme('light')">
+      <div class="menu-item-left">
+        <div class="menu-icon" style="background:#fffbeb;"><i class="fa-solid fa-sun" style="color:#f59e0b;"></i></div>
+        <div>
+          <div class="menu-item-title">Light Mode</div>
+          <div class="menu-item-sub">Giao diện sáng (Đang phát triển)</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-circle-check" id="lightCheck" style="color:#ff2d55;font-size:18px;display:none;"></i>
+    </div>
+  </div>
+
+  <!-- ACCENT COLORS -->
+  <div class="theme-color-card">
+    <div class="theme-color-title">
+      <i class="fa-solid fa-droplet"></i> Màu chủ đề
+    </div>
+    <div class="color-grid">
+      <div class="color-swatch" style="background:linear-gradient(135deg,#ff2d55,#ff7a18);" onclick="setColor('pink')" data-color="pink">
+        <i class="fa-solid fa-check color-check"></i>
+        <span>Đỏ hồng</span>
+      </div>
+      <div class="color-swatch" style="background:linear-gradient(135deg,#00c6ff,#0072ff);" onclick="setColor('blue')" data-color="blue">
+        <i class="fa-solid fa-check color-check"></i>
+        <span>Xanh dương</span>
+      </div>
+      <div class="color-swatch" style="background:linear-gradient(135deg,#11998e,#38ef7d);" onclick="setColor('green')" data-color="green">
+        <i class="fa-solid fa-check color-check"></i>
+        <span>Xanh lá</span>
+      </div>
+      <div class="color-swatch" style="background:linear-gradient(135deg,#667eea,#764ba2);" onclick="setColor('purple')" data-color="purple">
+        <i class="fa-solid fa-check color-check"></i>
+        <span>Tím</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial - Cài đặt</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="setting.css">
+<script src="../apply-theme.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="../main/main.html">MySocial</a>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <div class="nav-avatar" id="navAvatar" onclick="toggleMenu()"></div>
+      <div class="nav-dropdown" id="dropdownMenu">
+        <div class="dropdown-item" onclick="location.href='../main/main.html'"><i class="fa-solid fa-house"></i> Trang chủ</div>
+        <div class="dropdown-item" onclick="location.href='../profile/profile.html'"><i class="fa-solid fa-user"></i> Trang cá nhân</div>
+        <div class="dropdown-item danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="setting-page">
+
+  <!-- PROFILE CARD -->
+  <div class="setting-profile-card">
+    <div class="setting-profile-avatar" id="settingAvatar"></div>
+    <div>
+      <div class="setting-profile-name" id="settingName">Người dùng</div>
+      <div class="setting-profile-user" id="settingUser">@username</div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="setting-group">
+    <div class="setting-item" onclick="goPage('../account/account.html')">
+      <div class="setting-item-left">
+        <div class="setting-icon" style="background:linear-gradient(135deg,#ff2d55,#ff7a18);">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div>
+          <div class="setting-item-title">Tài khoản</div>
+          <div class="setting-item-sub">Đổi tên, ảnh đại diện, email</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right setting-arrow"></i>
+    </div>
+
+    <div class="setting-item" onclick="goPage('../security/security.html')">
+      <div class="setting-item-left">
+        <div class="setting-icon" style="background:linear-gradient(135deg,#ff6b35,#f7c59f);">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div>
+          <div class="setting-item-title">Bảo mật</div>
+          <div class="setting-item-sub">Mật khẩu, xác minh 2 bước</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right setting-arrow"></i>
+    </div>
+
+    <div class="setting-item" onclick="goPage('../theme/theme.html')">
+      <div class="setting-item-left">
+        <div class="setting-icon" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+          <i class="fa-solid fa-palette"></i>
+        </div>
+        <div>
+          <div class="setting-item-title">Giao diện</div>
+          <div class="setting-item-sub">Màu sắc, Dark / Light mode</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right setting-arrow"></i>
+    </div>
+
+    <div class="setting-item" onclick="goPage('../chat/chat.html')">
+      <div class="setting-item-left">
+        <div class="setting-icon" style="background:linear-gradient(135deg,#11998e,#38ef7d);">
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <div>
+          <div class="setting-item-title">Tin nhắn</div>
+          <div class="setting-item-sub">Xem toàn bộ cuộc trò chuyện</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right setting-arrow"></i>
+    </div>
+  </div>
+
+  <button class="logout-btn" onclick="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+  </button>
+
+</div>
+
+<script src="setting.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial - Trang cá nhân</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="profile.css">
+<script src="../apply-theme.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="../main/main.html">MySocial</a>
+  <div class="nav-right">
+    <div class="nav-bell-wrap" onclick="toggleNotify()">
+      <i class="fa-solid fa-bell"></i>
+      <span class="nav-badge" id="notifyBadge">0</span>
+      <div class="notify-dropdown" id="notifyDropdown"></div>
+    </div>
+    <div class="nav-dropdown-wrap">
+      <div class="nav-avatar" id="navAvatar" onclick="toggleMenu()"></div>
+      <div class="nav-dropdown" id="dropdownMenu">
+        <div class="dropdown-item" onclick="goHome()"><i class="fa-solid fa-house"></i> Trang chủ</div>
+        <div class="dropdown-item" onclick="goSetting()"><i class="fa-solid fa-gear"></i> Cài đặt</div>
+        <div class="dropdown-item danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- TOAST -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<!-- PROFILE CONTENT -->
+<div class="profile-page">
+
+  <!-- COVER -->
+  <div class="cover-wrap" onclick="changeCover()">
+    <img id="coverImg" class="cover-img" src="" alt="">
+    <div class="cover-edit-hint"><i class="fa-solid fa-camera"></i> Đổi ảnh bìa</div>
+  </div>
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+    <div class="profile-avatar-wrap" onclick="changeAvatar()">
+      <div class="profile-avatar" id="profileAvatar"></div>
+      <div class="avatar-edit-badge"><i class="fa-solid fa-camera"></i></div>
+    </div>
+
+    <div class="profile-info">
+      <div class="profile-name-row">
+        <h1 id="nameText"></h1>
+        <span id="editNameBtn" onclick="editName()" title="Đổi tên"><i class="fa-solid fa-pen"></i></span>
+      </div>
+      <div class="profile-username" id="profileUsername"></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="profile-stats">
+      <div class="stat-item">
+        <span class="stat-num" id="postCount">0</span>
+        <span class="stat-label">Bài viết</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="followerCount">0</span>
+        <span class="stat-label">Followers</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" id="followingCount">0</span>
+        <span class="stat-label">Following</span>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="profile-actions">
+      <button id="followBtn" onclick="toggleFollow()"></button>
+      <button onclick="goChat()"><i class="fa-solid fa-comment"></i> Nhắn tin</button>
+    </div>
+  </div>
+
+  <!-- POST BOX (chỉ hiện khi xem trang mình) -->
+  <div class="post-composer-profile" id="profilePostBox" style="display:none;">
+    <div class="composer-top">
+      <div class="composer-avatar-sm" id="profileComposerAvatar"></div>
+      <textarea id="content" placeholder="Chia sẻ điều gì đó..."></textarea>
+    </div>
+    <div class="composer-footer">
+      <label class="composer-btn-sm" for="imageInput">
+        <i class="fa-solid fa-image"></i> Ảnh
+        <input type="file" id="imageInput" accept="image/*" hidden>
+      </label>
+      <label class="composer-btn-sm" for="videoInput">
+        <i class="fa-solid fa-video"></i> Video
+        <input type="file" id="videoInput" accept="video/*" hidden>
+      </label>
+      <button class="post-submit-sm" onclick="addProfilePost()">Đăng bài</button>
+    </div>
+    <div id="preview"></div>
+  </div>
+
+  <!-- POSTS -->
+  <div id="posts"></div>
+
+</div>
+
+<!-- MODAL: Đổi tên -->
+<div class="modal-overlay" id="nameModal">
+  <div class="modal-box">
+    <div class="modal-title">✏️ Đổi tên hiển thị</div>
+    <input class="modal-input" id="newNameInput" type="text" placeholder="Nhập tên mới...">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('nameModal')">Huỷ</button>
+      <button class="btn btn-primary" onclick="saveName()">Lưu tên</button>
+    </div>
+  </div>
+</div>
+
+<script src="profile.js"></script>
+</body>
+</html>

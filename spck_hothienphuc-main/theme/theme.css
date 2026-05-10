@@ -1,0 +1,51 @@
+/* ===== THEME.CSS ===== */
+
+.theme-color-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.theme-color-title {
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.theme-color-title i { color: var(--primary); }
+
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.color-swatch {
+  border-radius: 12px;
+  padding: 16px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: white;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+.color-swatch:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.color-swatch.active { outline: 3px solid white; outline-offset: 2px; }
+
+.color-check {
+  display: none;
+  font-size: 16px;
+}
+.color-swatch.active .color-check { display: block; }
+
+.menu-item.active-theme {
+  border-left: 3px solid var(--primary);
+}

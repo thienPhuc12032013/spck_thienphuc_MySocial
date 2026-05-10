@@ -1,0 +1,52 @@
+/* ===== ACCOUNT.CSS & SECURITY.CSS shared sub-page style ===== */
+
+.subpage-content {
+  max-width: 500px;
+  margin: 24px auto;
+  padding: 0 16px 60px;
+}
+
+.subpage-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+.subpage-title i { color: var(--primary); }
+
+.menu-group {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item:hover { background: var(--elevated); }
+
+.menu-item-left {
+  display: flex; align-items: center; gap: 14px;
+}
+.menu-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff2d55, #ff7a18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: white; flex-shrink: 0;
+}
+.menu-item-title { font-size: 15px; font-weight: 600; }
+.menu-item-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.menu-arrow { color: var(--muted); font-size: 12px; transition: transform 0.2s; }
+.menu-item:hover .menu-arrow { transform: translateX(3px); }

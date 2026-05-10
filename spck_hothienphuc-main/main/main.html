@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="main.css">
+<script src="../apply-theme.js"></script>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <a class="nav-logo" href="../main/main.html">MySocial</a>
+  <div class="nav-right">
+
+    <!-- Bell -->
+    <div class="nav-bell-wrap" onclick="toggleNotify()">
+      <i class="fa-solid fa-bell"></i>
+      <span class="nav-badge" id="notifyBadge">0</span>
+      <div class="notify-dropdown" id="notifyDropdown"></div>
+    </div>
+
+    <!-- Avatar menu -->
+    <div class="nav-dropdown-wrap">
+      <div class="nav-avatar" id="navAvatar" onclick="toggleMenu()"></div>
+      <div class="nav-dropdown" id="dropdownMenu">
+        <div class="dropdown-item" onclick="goProfile()"><i class="fa-solid fa-user"></i> Trang cá nhân</div>
+        <div class="dropdown-item" onclick="goSetting()"><i class="fa-solid fa-gear"></i> Cài đặt</div>
+        <div class="dropdown-item danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- RESET BANNER (chỉ hiện khi posts cũ không khớp user mẫu) -->
+<div id="resetBanner" style="display:none; background:rgba(255,45,85,0.1); border-bottom:1px solid rgba(255,45,85,0.3); padding:10px 20px; text-align:center; font-size:13px; color:#ff2d55;">
+  ⚠️ Bạn có dữ liệu cũ. 
+  <span onclick="resetAndReload()" style="font-weight:700; cursor:pointer; text-decoration:underline;">Nhấp vào đây để tải lại data mẫu mới</span>
+</div>
+
+<!-- FEED CONTAINER -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="feed-container">
+
+  <!-- Post Box -->
+  <div class="post-composer">
+    <div class="composer-top">
+      <div class="composer-avatar" id="composerAvatar"></div>
+      <textarea id="content" placeholder="Bạn đang nghĩ gì?"></textarea>
+    </div>
+    <div class="composer-bottom">
+      <label class="composer-btn" for="imageInput">
+        <i class="fa-solid fa-image"></i> Ảnh
+        <input type="file" id="imageInput" accept="image/*" hidden>
+      </label>
+      <label class="composer-btn" for="videoInput">
+        <i class="fa-solid fa-video"></i> Video
+        <input type="file" id="videoInput" accept="video/*" hidden>
+      </label>
+      <button class="post-submit" onclick="addPost()">
+        <i class="fa-solid fa-paper-plane"></i> Đăng
+      </button>
+    </div>
+    <div id="preview"></div>
+  </div>
+
+  <!-- Feed -->
+  <div id="feed"></div>
+
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

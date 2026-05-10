@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial - Tài khoản</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="account.css">
+<script src="../apply-theme.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="../main/main.html">MySocial</a>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <div class="nav-avatar" id="navAvatar" onclick="toggleMenu()"></div>
+      <div class="nav-dropdown" id="dropdownMenu">
+        <div class="dropdown-item" onclick="location.href='../setting/setting.html'"><i class="fa-solid fa-gear"></i> Cài đặt</div>
+        <div class="dropdown-item danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="back-nav" onclick="location.href='../setting/setting.html'">
+  <i class="fa-solid fa-arrow-left"></i> Quay lại Cài đặt
+</div>
+
+<div class="subpage-content">
+  <h2 class="subpage-title"><i class="fa-solid fa-user"></i> Quản lý tài khoản</h2>
+
+  <div class="menu-group">
+    <div class="menu-item" onclick="changeAvatar()">
+      <div class="menu-item-left">
+        <div class="menu-icon"><i class="fa-solid fa-image"></i></div>
+        <div>
+          <div class="menu-item-title">Đổi ảnh đại diện</div>
+          <div class="menu-item-sub">Tải ảnh mới từ thiết bị</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right menu-arrow"></i>
+    </div>
+
+    <div class="menu-item" onclick="changeName()">
+      <div class="menu-item-left">
+        <div class="menu-icon"><i class="fa-solid fa-pen"></i></div>
+        <div>
+          <div class="menu-item-title">Đổi tên hiển thị</div>
+          <div class="menu-item-sub">Tên sẽ hiện trên bài viết và trang cá nhân</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right menu-arrow"></i>
+    </div>
+
+    <div class="menu-item" onclick="showInfo()">
+      <div class="menu-item-left">
+        <div class="menu-icon"><i class="fa-solid fa-circle-info"></i></div>
+        <div>
+          <div class="menu-item-title">Thông tin cá nhân</div>
+          <div class="menu-item-sub">Tên đăng nhập và email</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right menu-arrow"></i>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<!-- MODAL: Đổi tên -->
+<div class="modal-overlay" id="nameModal">
+  <div class="modal-box">
+    <div class="modal-title">✏️ Đổi tên hiển thị</div>
+    <input class="modal-input" id="newNameInput" type="text" placeholder="Nhập tên mới...">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('nameModal')">Huỷ</button>
+      <button class="btn btn-primary" onclick="saveName()">Lưu tên</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Thông tin -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box">
+    <div class="modal-title">👤 Thông tin tài khoản</div>
+    <div class="modal-info-row">
+      <span>Tên đăng nhập</span>
+      <span id="infoUser" style="font-weight:600;"></span>
+    </div>
+    <div class="modal-info-row">
+      <span>Tên hiển thị</span>
+      <span id="infoName" style="font-weight:600;"></span>
+    </div>
+    <div class="modal-info-row">
+      <span>Email</span>
+      <span id="infoEmail" style="font-weight:600;"></span>
+    </div>
+    <div class="modal-actions" style="margin-top:16px;">
+      <button class="btn btn-primary btn-full" onclick="closeModal('infoModal')">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script src="account.js"></script>
+</body>
+</html>

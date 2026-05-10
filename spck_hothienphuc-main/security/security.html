@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial - Bảo mật</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="../account/account.css">
+<link rel="stylesheet" href="security.css">
+<script src="../apply-theme.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="../main/main.html">MySocial</a>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <div class="nav-avatar" id="navAvatar" onclick="toggleMenu()"></div>
+      <div class="nav-dropdown" id="dropdownMenu">
+        <div class="dropdown-item" onclick="location.href='../setting/setting.html'"><i class="fa-solid fa-gear"></i> Cài đặt</div>
+        <div class="dropdown-item danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="back-nav" onclick="location.href='../setting/setting.html'">
+  <i class="fa-solid fa-arrow-left"></i> Quay lại Cài đặt
+</div>
+
+<div class="subpage-content">
+  <h2 class="subpage-title"><i class="fa-solid fa-lock"></i> Bảo mật</h2>
+
+  <div class="menu-group">
+    <div class="menu-item" onclick="changePass()">
+      <div class="menu-item-left">
+        <div class="menu-icon" style="background:linear-gradient(135deg,#ff6b35,#f7c59f);"><i class="fa-solid fa-key"></i></div>
+        <div>
+          <div class="menu-item-title">Đổi mật khẩu</div>
+          <div class="menu-item-sub">Cập nhật mật khẩu đăng nhập</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right menu-arrow"></i>
+    </div>
+
+    <div class="menu-item" onclick="toggle2FA()">
+      <div class="menu-item-left">
+        <div class="menu-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe);"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <div class="menu-item-title">Xác minh 2 bước</div>
+          <div class="menu-item-sub">Bảo vệ tài khoản (Sắp ra mắt)</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right menu-arrow"></i>
+    </div>
+
+    <div class="menu-item" onclick="showDevices()">
+      <div class="menu-item-left">
+        <div class="menu-icon" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);"><i class="fa-solid fa-mobile-screen"></i></div>
+        <div>
+          <div class="menu-item-title">Thiết bị đăng nhập</div>
+          <div class="menu-item-sub">Quản lý phiên đăng nhập</div>
+        </div>
+      </div>
+      <i class="fa-solid fa-chevron-right menu-arrow"></i>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<!-- MODAL: Đổi mật khẩu -->
+<div class="modal-overlay" id="passModal">
+  <div class="modal-box">
+    <div class="modal-title">🔑 Đổi mật khẩu</div>
+    <input class="modal-input" id="oldPassInput" type="password" placeholder="Mật khẩu hiện tại">
+    <input class="modal-input" id="newPassInput" type="password" placeholder="Mật khẩu mới">
+    <input class="modal-input" id="confirmPassInput" type="password" placeholder="Nhập lại mật khẩu mới">
+    <div class="modal-error" id="passError"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('passModal')">Huỷ</button>
+      <button class="btn btn-primary" onclick="savePass()">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Info -->
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box">
+    <div class="modal-title" id="infoModalTitle">Thông tin</div>
+    <p id="infoModalText" style="color:var(--muted);font-size:14px;line-height:1.6;"></p>
+    <div class="modal-actions" style="margin-top:16px;">
+      <button class="btn btn-primary btn-full" onclick="closeModal('infoModal')">Đã hiểu</button>
+    </div>
+  </div>
+</div>
+
+<script src="security.js"></script>
+</body>
+</html>

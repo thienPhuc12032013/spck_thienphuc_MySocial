@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySocial - Tin nhắn</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="../shared.css">
+<link rel="stylesheet" href="chat.css">
+<script src="../apply-theme.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="../main/main.html">MySocial</a>
+  <div class="nav-right">
+    <div class="nav-dropdown-wrap">
+      <div class="nav-avatar" id="navAvatar" onclick="toggleMenu()"></div>
+      <div class="nav-dropdown" id="dropdownMenu">
+        <div class="dropdown-item" onclick="location.href='../main/main.html'"><i class="fa-solid fa-house"></i> Trang chủ</div>
+        <div class="dropdown-item" onclick="location.href='../setting/setting.html'"><i class="fa-solid fa-gear"></i> Cài đặt</div>
+        <div class="dropdown-item danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- CHAT LAYOUT -->
+<div class="chat-layout">
+
+  <!-- SIDEBAR -->
+  <div class="chat-sidebar">
+    <div class="sidebar-header">
+      <span>💬 Tin nhắn</span>
+    </div>
+    <div id="userList"></div>
+  </div>
+
+  <!-- MAIN CHAT -->
+  <div class="chat-main">
+    <div class="chat-header" id="chatHeader">
+      <div class="chat-header-info">
+        <div class="chat-header-avatar" id="chatHeaderAvatar"></div>
+        <div>
+          <div id="chatName" style="font-weight:600;font-size:15px;">Chọn người để chat</div>
+          <div style="font-size:12px;color:var(--muted);">Đang hoạt động</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="box">
+      <div class="chat-empty">
+        <i class="fa-regular fa-comment-dots"></i>
+        <p>Chọn một cuộc trò chuyện để bắt đầu</p>
+      </div>
+    </div>
+
+    <div class="chat-input-bar">
+      <input id="msgInput" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter')send()">
+      <button class="send-btn" onclick="send()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-msg" id="toastMsg"></div>
+
+<!-- MODAL: Message Options -->
+<div class="modal-overlay" id="chatOptModal">
+  <div class="modal-box" style="max-width:320px;">
+    <div class="modal-title">Tuỳ chọn tin nhắn</div>
+    <button class="btn btn-secondary btn-full" onclick="openEdit()" style="margin-bottom:8px; display:flex;align-items:center;gap:8px;justify-content:center;">
+      <i class="fa-solid fa-pen"></i> Sửa tin nhắn
+    </button>
+    <button class="btn btn-danger btn-full" onclick="deleteMsg()" style="display:flex;align-items:center;gap:8px;justify-content:center;">
+      <i class="fa-solid fa-trash"></i> Xoá tin nhắn
+    </button>
+    <button class="btn btn-secondary btn-full" onclick="closeModal('chatOptModal')" style="margin-top:8px;">Huỷ</button>
+  </div>
+</div>
+
+<!-- MODAL: Edit Message -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-title">✏️ Sửa tin nhắn</div>
+    <input class="modal-input" type="text" id="editMsgInput" placeholder="Nội dung mới...">
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal('editModal')">Huỷ</button>
+      <button class="btn btn-primary" onclick="saveEdit()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<script src="chat.js"></script>
+</body>
+</html>
